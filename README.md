@@ -137,6 +137,54 @@ These are tooling-related and **do not indicate job failure**.
 
 ---
 
+## Inspecting the Spark DAG (Spark UI)
+
+When the job is running, Spark exposes a local web UI that allows you to inspect the **DAG (Directed Acyclic Graph)**, execution stages, and tasks.
+
+By default, the Spark UI is available at: http://localhost:4040
+
+
+### How to View the DAG
+
+1. Run the batch job.
+2. Open the Spark UI in your browser.
+3. Go to the **Jobs** tab.
+4. Click the **Job ID** created by the action (for example, `show()`).
+5. View the **DAG Visualization** section inside the job details.
+
+> Note: Spark does not provide a top-level “DAG” tab.  
+> The DAG is defined **per job** and is visualized within each job’s details.
+
+### Understanding the UI Tabs
+
+- **Jobs**  
+  Shows Spark jobs triggered by actions. Each job contains a DAG.
+
+- **DAG Visualization (inside a Job)**  
+  Displays the logical execution graph and shuffle boundaries.
+
+- **Stages**  
+  Shows how the DAG is split into physical execution stages.
+
+- **Executors**  
+  Displays executor-level metrics and resource usage.
+
+### Why This Matters
+
+The Spark UI clearly demonstrates:
+
+- Lazy evaluation (no job until an action is called)
+- How transformations form a DAG
+- Where shuffles occur
+- How logical plans map to physical execution
+
+This makes the demo ideal for understanding Spark’s execution model.
+
+> The Spark UI is only available while the application is running.  
+> For short-lived batch jobs, keep the UI open before execution.
+
+---
+
 ## License
 
 This project is provided for educational and demonstration purposes.
